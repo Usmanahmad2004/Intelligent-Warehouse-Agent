@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="300" height="64">
+  <g fill="none" stroke="#1E3A5F" stroke-width="4" stroke-linejoin="round">
+    <path d="M6 28 L32 10 L58 28 V58 H6 Z"/>
+    <path d="M18 58 V38 H46 V58"/>
+    <path d="M18 48 H46"/>
+  </g>
+  <text x="72" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#1E3A5F">Warehouse</text>
+  <text x="72" y="54" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#2F6FB0">Agent</text>
+</svg>

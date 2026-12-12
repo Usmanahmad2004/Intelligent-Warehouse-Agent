@@ -1,0 +1,82 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.26/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.26",
+    "version": "1.2.0",
+    "id": "${{TEAMS_APP_ID}}",
+    "developer": {
+        "name": "Usman Ahmad",
+        "websiteUrl": "https://github.com/Usmanahmad2004/Intelligent-warehouse-agent",
+        "privacyUrl": "https://github.com/Usmanahmad2004/Intelligent-warehouse-agent",
+        "termsOfUseUrl": "https://github.com/Usmanahmad2004/Intelligent-warehouse-agent"
+    },
+    "icons": {
+        "color": "color.png",
+        "outline": "outline.png"
+    },
+    "name": {
+        "short": "Warehouse Agent",
+        "full": "Intelligent Warehouse Agent"
+    },
+    "description": {
+        "short": "Fault and throughput reporting for your warehouse sites.",
+        "full": "Intelligent Warehouse Agent reports faults and throughput across your warehouse sites, on demand or on a schedule. Ask in plain language (for example \"faults in riverside in the last hour\" or \"how is northfield doing today\") to get fault summaries, throughput, and combined overviews as interactive cards. Open any summary in a detail view with charts, location filters, and CSV or PDF export. Subscribe a chat to a site to receive automatic fault alerts and periodic summaries."
+    },
+    "accentColor": "#1E3A5F",
+    "supportsChannelFeatures": "tier1",
+    "bots": [
+        {
+            "botId": "${{BOT_ID}}",
+            "scopes": [
+                "personal",
+                "team",
+                "groupChat"
+            ],
+            "supportsFiles": false,
+            "isNotificationOnly": false,
+            "commandLists": [
+                {
+                    "scopes": ["personal", "team", "groupChat"],
+                    "commands": [
+                        { "title": "faults in <site> today", "description": "Fault summary for a site and time window" },
+                        { "title": "throughput in <site>", "description": "Throughput for a site, by location and metric" },
+                        { "title": "how is <site> doing", "description": "Combined fault and throughput overview" },
+                        { "title": "/subscribe", "description": "Subscribe this chat to a site's alerts" },
+                        { "title": "/unsubscribe", "description": "Stop alerts in this chat" },
+                        { "title": "/status", "description": "Show your current subscription" },
+                        { "title": "/help", "description": "Show what the assistant can do" }
+                    ]
+                }
+            ]
+        }
+    ],
+    "composeExtensions": [],
+    "configurableTabs": [],
+    "staticTabs": [
+        {
+    "entityId": "faultdashboard",
+    "name": "Fault Dashboard",
+    "contentUrl": "https://warehouse-tab.usw3.devtunnels.ms:5173/",
+    "websiteUrl": "https://warehouse-tab.usw3.devtunnels.ms:5173/",
+    "scopes": ["personal", "groupChat", "team"],
+    "context": ["personalTab", "channelTab", "privateChatTab", "meetingChatTab"]
+},
+        {
+            "entityId": "sitesettings",
+            "name": "Settings",
+            "contentUrl": "https://warehouse-tab.usw3.devtunnels.ms:5173/settings",
+            "websiteUrl": "https://warehouse-tab.usw3.devtunnels.ms:5173/settings",
+            "scopes": ["personal"]
+        }
+    ],
+    "permissions": [
+        "identity",
+        "messageTeamMembers"
+    ],
+    "validDomains": [
+        "localhost",
+        ".devtunnels.ms",
+        "*.usw3.devtunnels.ms",
+        "warehouse-tab.usw3.devtunnels.ms",
+        "warehouse-tab-5173.usw3.devtunnels.ms"
+    ]
+}
