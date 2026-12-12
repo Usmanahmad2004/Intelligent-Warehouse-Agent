@@ -1,71 +1,114 @@
-# Overview of the Basic Bot template
+# Intelligent Warehouse Agent
 
-Examples of Microsoft Teams bots in everyday use include:
+A Microsoft Teams agent that reports equipment faults and throughput for automated warehouses. Ask it a question in plain English and it answers with an interactive card. It can also post fault alerts and scheduled summaries to a chat on its own.
 
-- Bots that notify about build failures.
-- Bots that provide information about the weather or bus schedules.
-- Bots that provide travel information.
+It connects straight to each site's warehouse control system database (SQL Server). A web dashboard lets you drill into any summary, and an admin page lets you add a new site without touching code.
 
-A bot interaction can be a quick question and answer, or it can be a complex conversation. Being a cloud application, a bot can provide valuable and secure access to cloud services and corporate resources. 
-This app template is built on top of [Microsoft Teams SDK](https://aka.ms/teams-ai-library-v2).
-## Get started with the Basic Bot template
+> The screenshots below use demo data. "Riverside" and "Northfield" are sample sites.
 
-> **Prerequisites**
->
-> To run the Basic Bot template in your local dev machine, you will need:
->
-> - [Node.js](https://nodejs.org/), supported versions: 20, 22
-> - [Microsoft 365 Agents Toolkit Visual Studio Code Extension](https://aka.ms/teams-toolkit) version 5.0.0 and higher or [Microsoft 365 Agents Toolkit CLI](https://aka.ms/teamsfx-toolkit-cli)
+<p align="center">
+  <img src="docs/images/overview.png" width="520" alt="Overview card: fault count, fault minutes, and moves by location">
+</p>
 
-> For local debugging using Microsoft 365 Agents Toolkit CLI, you need to do some extra steps described in [Set up your Microsoft 365 Agents Toolkit CLI for local debugging](https://aka.ms/teamsfx-cli-debugging).
+## What it does
 
-1. First, select the Microsoft 365 Agents Toolkit icon on the left in the VS Code toolbar.
-2. Press F5 to start debugging which launches your app in Microsoft 365 Agents Playground using a web browser. Select `Debug in Microsoft 365 Agents Playground`.
-3. The browser will pop up to open Microsoft 365 Agents Playground.
-4. You will receive a welcome message from the bot, and you can send anything to the bot to get an echoed response.
+- **Plain-language questions.** "faults in riverside in the last hour", "pallets in depal yesterday", "how is riverside doing today". An LLM turns the question into a structured query (intent, site, time window, metric, locations), and the agent runs it against that site's database. Spelling mistakes and aliases are handled ("depal" becomes Depalletizing).
+- **Follow-up questions.** The agent remembers your last question, so "what about the last 30 mins" or just "northfield" reuses everything else from it.
+- **Fault summaries.** Counts and downtime minutes for each location. Tap a row to open that location's details.
+- **Active faults.** What is faulted right now and how long it has been down.
+- **Throughput.** Cases, pallets, or trays moved, broken down by location and line.
+- **Overview.** Faults and throughput side by side for each location.
+- **Root-cause answers.** Ask "why haven't we been closing loads today" and you get a short written answer built only from the real numbers: the worst location, its fault count and minutes, its most common fault, and what that location moved.
+- **Alerts and subscriptions.** Subscribe a chat to a site and choose locations and a frequency (instant, every 30 min, hourly, or every 6 hours). Faults can also be pushed in through an authenticated webhook.
+- **Detail dashboard.** Charts, filtering by location, sorting by count or duration, moves per fault, and export to PDF or CSV.
+- **Admin settings.** Add sites, edit field mappings and SQL queries, store encrypted database credentials, test a connection, and roll back to an earlier version. Every save is versioned and logged.
 
-**Congratulations**! You are running an application that can now interact with users in Microsoft 365 Agents Playground:
+## Screenshots
 
-![basic bot](./img/echo-bot.png)
+### In Teams
 
+| Fault summary | Throughput |
+| --- | --- |
+| <img src="docs/images/faults.png" alt="Fault summary card"> | <img src="docs/images/throughput.png" alt="Throughput card"> |
 
-## What's included in the template
+| Active faults | Subscribe a chat |
+| --- | --- |
+| <img src="docs/images/active.png" alt="Active faults card, expanded"> | <img src="docs/images/subscribe.png" alt="Subscription card"> |
 
-| Folder       | Contents                                            |
-| - | - |
-| `.vscode`    | VSCode files for debugging                          |
-| `appPackage` | Templates for the application manifest        |
-| `env`        | Environment files                                   |
-| `infra`      | Templates for provisioning Azure resources          |
+### Fault detail view
 
-The following files can be customized and demonstrate an example implementation to get you started.
+**Expand Details** on any card opens this view inside Teams, on desktop or in the browser.
 
-| File                                 | Contents                                           |
-| - | - |
-|`app.ts`| Handles business logics for the echo bot.|
-|`index.ts`|`index.ts` is used to setup and configure the echo bot.|
+<img src="docs/images/detail.png" alt="Fault detail dashboard with charts by location and top faults">
 
-The following are Microsoft 365 Agents Toolkit specific project files. You can [visit a complete guide on Github](https://github.com/OfficeDev/TeamsFx/wiki/Teams-Toolkit-Visual-Studio-Code-v5-Guide#overview) to understand how Microsoft 365 Agents Toolkit works.
+### Admin settings
 
-| File                                 | Contents                                           |
-| - | - |
-|`m365agents.yml`|This is the main Microsoft 365 Agents Toolkit project file. The project file defines two primary things:  Properties and configuration Stage definitions. |
-|`m365agents.local.yml`|This overrides `m365agents.yml` with actions that enable local execution and debugging.|
-|`m365agents.playground.yml`| This overrides `m365agents.yml` with actions that enable local execution and debugging in Microsoft 365 Agents Playground.|
+<img src="docs/images/settings.png" alt="Site settings page">
 
-## Extend the Basic Bot template
+<img src="docs/images/queries.png" alt="SQL query editor for a site">
 
-Following documentation will help you to extend the Basic Bot template.
+## How it works
 
-- [Add or manage the environment](https://learn.microsoft.com/microsoftteams/platform/toolkit/teamsfx-multi-env)
-- [Create multi-capability app](https://learn.microsoft.com/microsoftteams/platform/toolkit/add-capability)
-- [Add single sign on to your app](https://learn.microsoft.com/microsoftteams/platform/toolkit/add-single-sign-on)
-- [Access data in Microsoft Graph](https://learn.microsoft.com/microsoftteams/platform/toolkit/teamsfx-sdk#microsoft-graph-scenarios)
-- [Use an existing Microsoft Entra application](https://learn.microsoft.com/microsoftteams/platform/toolkit/use-existing-aad-app)
-- [Customize the app manifest](https://learn.microsoft.com/microsoftteams/platform/toolkit/teamsfx-preview-and-customize-app-manifest)
-- Host your app in Azure by [provision cloud resources](https://learn.microsoft.com/microsoftteams/platform/toolkit/provision) and [deploy the code to cloud](https://learn.microsoft.com/microsoftteams/platform/toolkit/deploy)
-- [Collaborate on app development](https://learn.microsoft.com/microsoftteams/platform/toolkit/teamsfx-collaboration)
-- [Set up the CI/CD pipeline](https://learn.microsoft.com/microsoftteams/platform/toolkit/use-cicd-template)
-- [Publish the app to your organization or the Microsoft app store](https://learn.microsoft.com/microsoftteams/platform/toolkit/publish)
-- [Develop with Microsoft 365 Agents Toolkit CLI](https://aka.ms/teams-toolkit-cli/debug)
-- [Preview the app on mobile clients](https://aka.ms/teamsfx-mobile)
+```
+Teams chat ──> bot (Teams SDK) ──> parseQuery (LLM) ──> intent + site + window
+                    │                                         │
+                    │                                         v
+                    │                             per-site SQL Server queries
+                    │                                         │
+                    └──────── adaptive card <─────────────────┘
+
+Poller / WMS ──POST /api/fault──> webhook ──> instant alerts to subscribed chats
+Scheduler (every minute) ──> interval summaries to subscribed chats
+React tab (Vite) ──> dashboard API :3980 ──> detail view, CSV, admin settings
+```
+
+| Path | What it is |
+| --- | --- |
+| `bot/` | Message handlers, slash commands, and every adaptive card (`cards.ts`) |
+| `parseQuery.ts` | Turns a question into `{ intent, site, minutes or from/to, metric, locations }` |
+| `services/` | Fault and throughput queries, root-cause summaries, scheduler, subscriptions, config store, credential encryption |
+| `routes/` | Detail and CSV endpoints, admin API (Entra ID protected) |
+| `configs/` | One folder per site: field mappings, locations, team routing, SQL |
+| `tab/` | React + Fluent UI front end: detail view, dashboard, admin settings |
+| `IntelligentWarehouseAssistantDB/` | SQL project for the versioned site-config tables |
+| `infra/`, `m365agents*.yml` | Azure provisioning and Microsoft 365 Agents Toolkit config |
+
+### Adding a site
+
+Every site is described by one `SiteConfig`. It holds a field map (which raw column means fault code, location, severity, and so on), the site's locations, severity labels, which team owns each location, and the fault and throughput SQL. You can drop a file into `configs/` and register it in `faults.config.ts` and `tp.config.ts`, or create the site from the admin settings page, which stores it in the config database with full version history.
+
+## Commands
+
+| Command | Does |
+| --- | --- |
+| `/fault <site> [current]` | Fault summary, or only active faults with `current` |
+| `/tp <site> [metric] [location] [hours]` | Throughput; the arguments can go in any order |
+| `/subscribe`, `/unsubscribe`, `/status` | Manage alerts for this chat |
+| `/default <site>` | Set the site this chat uses when a question doesn't name one |
+| `/dbping` | Check the database connection |
+| `/help` | List everything |
+
+## Running it
+
+Prerequisites: Node.js 20 or 22, plus the [Microsoft 365 Agents Toolkit](https://aka.ms/teams-toolkit) for VS Code or its CLI.
+
+1. `npm install` in the root folder and in `tab/`.
+2. Create `env/.env.local` with the variables below.
+3. In VS Code, open the Agents Toolkit and press F5 (**Debug in Microsoft 365 Agents Playground** works without a Teams tenant).
+4. Run `npm run dev` in `tab/` to start the detail view and settings page.
+
+| Variable | Purpose |
+| --- | --- |
+| `CLIENT_ID`, `CLIENT_PASSWORD`, `TENANT_ID` | Bot registration |
+| `OPENROUTER_API_KEY` | LLM used for query parsing and root-cause answers |
+| `<site>_db_host`, `_db_name`, `_db_user`, `_db_pass` | SQL Server connection for each site |
+| `FAULT_WEBHOOK_SECRET` | Bearer token for `POST /api/fault` and `/api/fault-batch` |
+| `CONFIG_DB_CONN` or `CONFIG_SQLITE_PATH` | Where the versioned site config is stored |
+| `CONFIG_MASTER_KEY` | 64-character hex key that encrypts stored credentials (AES-256-GCM) |
+| `AAD_CLIENT_ID`, `AAD_TENANT_ID`, `ADMIN_UPNS` | Sign-in and the allow-list for the admin page |
+
+Ports: bot on `3978`, fault webhook on `3979`, dashboard API on `3980`.
+
+## Built with
+
+TypeScript, Microsoft Teams SDK, Adaptive Cards, Express, mssql / SQLite, React 19, Fluent UI, Recharts, jsPDF, Vite, OpenRouter, Azure Bicep.

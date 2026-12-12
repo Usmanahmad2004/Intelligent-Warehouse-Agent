@@ -1,5 +1,5 @@
 // configs/northfield_faults.config.ts
-// everything specific to blue mount, schema + locations + routing
+// everything specific to northfield, schema + locations + routing
 // to retarget this site you only touch this file
 import type { SiteConfig } from "../../faults.config";
 

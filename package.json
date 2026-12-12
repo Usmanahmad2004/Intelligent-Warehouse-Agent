@@ -1,8 +1,8 @@
 {
     "name": "faultreporter",
     "version": "1.0.0",
-    "description": "Microsoft 365 Agents Toolkit echo bot sample",
-    "author": "Microsoft",
+    "description": "Teams agent for warehouse fault and throughput reporting",
+    "author": "Usman Ahmad",
     "license": "MIT",
     "main": "./lib/index.js",
     "scripts": {
@@ -17,7 +17,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com"
+        "url": "https://github.com/Usmanahmad2004/Intelligent-warehouse-agent"
     },
     "dependencies": {
         "@azure/identity": "^4.11.1",

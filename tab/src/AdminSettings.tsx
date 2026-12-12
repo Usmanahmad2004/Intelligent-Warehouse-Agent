@@ -11,7 +11,7 @@ import Editor from "@monaco-editor/react";
 import { app as teamsapp, authentication } from "@microsoft/teams-js";
 import logo from "./assets/logo-white.svg";
 
-const brand = { teal: "#0f3d4c", yellow: "#f2c500", bg: "#f5f6f7", card: "#ffffff", line: "#e1e5e8", subtle: "#5b6b73" };
+const brand = { teal: "#1E3A5F", yellow: "#F5A524", bg: "#f5f6f7", card: "#ffffff", line: "#e1e5e8", subtle: "#5b6b73" };
 
 const banner: React.CSSProperties = { background: brand.teal, borderBottom: `3px solid ${brand.yellow}`, padding: "14px 20px", display: "flex", justifyContent: "space-between", alignItems: "center" };
 const cardstyle: React.CSSProperties = { background: brand.card, border: `1px solid ${brand.line}`, borderRadius: 8, padding: 16, marginBottom: 14 };
@@ -206,7 +206,7 @@ export default function AdminSettings() {
       <div style={banner}>
         <div>
           <div style={{ fontSize: 20, fontWeight: 700, color: "#fff" }}>Site Settings</div>
-          <div style={{ fontSize: 12, color: "#cfe3ea" }}>Add sites, edit queries, manage credentials. Every save is versioned.</div>
+          <div style={{ fontSize: 12, color: "#D6E0EC" }}>Add sites, edit queries, manage credentials. Every save is versioned.</div>
         </div>
         <img src={logo} alt="Warehouse Agent" style={{ height: 48 }} />
       </div>
@@ -229,7 +229,7 @@ export default function AdminSettings() {
           {list?.map(s => (
             <div key={s.sitekey} onClick={() => loadsite(s.sitekey)}
               style={{ padding: "8px 10px", borderRadius: 6, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center",
-                background: selected === s.sitekey ? "#e8f0f3" : "transparent" }}>
+                background: selected === s.sitekey ? "#eaf1f8" : "transparent" }}>
               <div>
                 <div style={{ fontWeight: 600, fontSize: 14 }}>{s.displayname}</div>
                 <div style={{ fontSize: 11, color: brand.subtle }}>v{s.currentversion} by {s.updatedby}</div>
